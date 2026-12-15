@@ -1,3 +1,4 @@
+import { broadcastList } from "../lib/ranking.js";
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth.js";
@@ -29,6 +30,7 @@ router.post("/:id/vote", requireAuth, async (req, res) => {
   }
 
   await prisma.vote.create({ data: { userId, itemId } });
+  await broadcastList(item.listId);
 
   const votes = await prisma.vote.count({ where: { itemId } });
   res.status(201).json({ itemId, votes });
@@ -51,6 +53,10 @@ router.delete("/:id/vote", requireAuth, async (req, res) => {
   }
 
   const votes = await prisma.vote.count({ where: { itemId } });
+    const item = await prisma.item.findUnique({ where: { id: itemId } });
+  if (item) {
+    await broadcastList(item.listId);
+  }
   res.json({ itemId, votes });
 });
 

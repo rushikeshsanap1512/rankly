@@ -1,3 +1,4 @@
+import { broadcastList } from "../lib/ranking.js";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
@@ -111,6 +112,7 @@ router.post("/:id/items", requireAuth, async (req, res) => {
     data: { name: result.data.name, listId, addedById: res.locals.userId },
     select: { id: true, name: true, listId: true },
   });
+    await broadcastList(listId);
 
   res.status(201).json(item);
 });

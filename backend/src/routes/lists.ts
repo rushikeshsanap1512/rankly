@@ -117,4 +117,20 @@ router.post("/:id/items", requireAuth, async (req, res) => {
   res.status(201).json(item);
 });
 
+// Item ids in this list that the logged-in user voted on
+router.get("/:id/my-votes", requireAuth, async (req, res) => {
+  const listId = Number(req.params.id);
+  if (!Number.isInteger(listId)) {
+    res.status(400).json({ error: "Invalid list id" });
+    return;
+  }
+
+  const votes = await prisma.vote.findMany({
+    where: { userId: res.locals.userId, item: { listId } },
+    select: { itemId: true },
+  });
+
+  res.json(votes.map((vote) => vote.itemId));
+});
+
 export default router;

@@ -3,4 +3,4 @@ dist
 .env
 
 /src/generated/prisma
-src/generated
+backend/src/generated

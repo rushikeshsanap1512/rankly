@@ -2,6 +2,13 @@
 
 A ranked-list voting website. Users create lists, add items, and vote. Items are sorted by votes, and vote changes show up live for everyone viewing the list.
 
+## Live demo
+
+- App: https://rankly-pi.vercel.app/
+- API: https://rankly-backend-bix6.onrender.com/health
+
+The backend runs on a free plan, so the first request after a quiet period can take about a minute to wake up.
+
 ## Features
 
 - Signup and login with JWT
